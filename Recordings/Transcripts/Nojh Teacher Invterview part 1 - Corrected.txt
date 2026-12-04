@@ -39,7 +39,7 @@ T: And when I set my due dates, there is no way for me to sort these assignments
 
 T: And so, it's very ineffective.
 
-T: Because as a teacher, if you want your assignment area to keep... be organized for student usage, you manually have to go in, set the due date, make sure it's published, make sure that it's going to go to our grading systems.
+T: Because as a teacher, if you want your assignment area to be organized for student usage, you manually have to go in, set the due date, make sure it's published, make sure that it's going to go to our grading systems.
 
 T: And then you have to find the due date and sort them by hand to when you wanted to show up.
 
