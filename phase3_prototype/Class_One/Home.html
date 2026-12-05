@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home</title>
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="global-nav" aria-label="Global Navigation">
+        <ul style="list-style-type: none;">
+        <li><a class="nav-button" href="../dashboard.html" aria-label="Canvas Page">Canvas</a></li>
+        <li><a class="nav-button" data-open-error>Profile</a></li>
+        <li><a class="nav-button" href="../dashboard.html" aria-current="page" aria-label="Canvas Page">Dashboard</a></li>
+        <li><a class="nav-button" data-open-error>Calendar</a></li>
+        <li><a class="nav-button" href="../Files.html" aria-label="File Page">Files </a></li>
+        <li><a class="nav-button" data-open-error>Inbox</a></li>
+        <li><a class="nav-button" data-open-error>History</a></li>
+        </ul>
+    </nav>
+    <header class="topbar" >
+        <h1><a href="Home.html" aria-label="Class One">Class One</a></h1>
+        <h1>></h1>
+        <h1>User</h1>
+        <div class="Customize_Group">
+            <button class="Customize_button"> &#9776; Customize Home</button>
+            <button class="Cancel_button Customizeable Done_button" hidden>Cancel</button>
+            <button class="Save_button Customizeable Done_button" hidden>Save Changes</button>
+        </div>
+    </header>
+    
+    <div class="course-layout">
+        <nav class="course-nav" aria-label="Class One Navigation">
+            <ul>
+                <li><a class="course-nav-button" href="Home.html" aria-current="page" aria-label="Home Landing Page">Home</a></li>
+                <li><a class="course-nav-button" href="modules.html"  aria-label="Module Page">Modules</a></li>
+                <li><a class="course-nav-button" data-open-error>Assignments</a></li>
+                <li><a class="course-nav-button" data-open-error>Quiz</a></li>
+                <li><a class="course-nav-button" href="grade.html" aria-label="Grade Page">Grades</a></li>
+            </ul>
+        </nav>
+
+        <main id="main-content" class="app-screen Columns">
+            <section class="big_column" aria-label="Center Content">
+                <button class="Add_Widget Customizeable" data-choose-widget hidden>+ Add Widget</button>
+                <section aria-label="Modules">
+                    <div  style="display:flex; justify-content:space-between;">
+                        <h2 aria-label="Course Modules">Course Modules</h2>
+                        <button type="button" aria-expanded="true" aria-controls="module-week-1" style="margin-left:auto">
+                        Collapse All
+                        </button>
+                    </div>
+                    <section class="module-box" aria-labelledby="module-week-1">
+                        <div class="module-title">
+                            <h3 id="week-1-heading">Module 1: Week 1</h3>
+                        </div>
+                        <ul id="module-week-1" aria-label="Module 1 Week 1">
+                            <li class="module-item">
+                                <a class="module-item-title" data-open-error>Introduction Quiz</a>
+                                <p>Due: 10/30</p>
+                            </li>
+                            <li class="module-item">
+                                <a class="module-item-title" data-open-error>Assignment 1</a>
+                                <p>Due: 11/1</p>
+                            </li>
+                        </ul>
+                    </section>
+                </section>
+                <button class="Add_Widget Customizeable" data-choose-widget hidden>+ Add Widget</button>
+            </section>
+            <section class="small_column">
+                <button class="Add_Widget Customizeable" data-choose-widget hidden>+ Add Widget</button>
+            </section>
+        </main>
+    </div>
+
+    <dialog id="error-dialog" class="error-dialog" aria-label="Page Under Construction">
+
+        <div class="dialog-header">
+            <h2>Page Under Construction</h2>
+        </div>
+
+        <div class="dialog-content" aria-live="polite">
+            <p>
+            Sorry, that page is under construction
+            in this prototype.
+            </p>
+        </div>
+
+        <div class="dialog-footer">
+            <button
+            type="button"
+            class="dialog-close"
+            aria-label="Close dialog"
+            data-close-error
+            >
+            Close
+            </button>
+        </div>
+
+    </dialog>
+    <dialog id="choose-widget" class="choose-widget" aria-label="Choose Widget To Add">
+        
+        <div class="dialog-header">
+            <h2>Widgets Avalable</h2>
+        </div>
+
+        <div class="dialog-content" aria-live="polite">
+            <Table class="Widget_Selector">
+                <tbody>
+                    <tr>
+                        <td>
+                            <div class="Widget_Info">
+                                <h3 class="Widget_Title">Modules</h3>
+                                <p>Contains a teacher customizable list with collpsable entries</p>
+                                <button class="Widget_Status" onclick="SorryToast()">Remove</button>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="Widget_Info">
+                                <h3 class="Widget_Title">View Course Buttons</h3>
+                                <p>Buttons that connect back to various other Pages for quick access.</p>
+                                <button class="Widget_Status" onclick="SorryToast()">Add</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="Widget_Info">
+                                <h3 class="Widget_Title">Recent Announcments</h3>
+                                <p>Displays recent Announcments</p>
+                                <button class="Widget_Status" onclick="SorryToast()">Add</button>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="Widget_Info">
+                                <h3 class="Widget_Title">Grades</h3>
+                                <p>Shows recently graded items and the total grade.</p>
+                                <button class="Widget_Status" onclick="SorryToast()">Add</button>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>
+                            <div class="Widget_Info">
+                                <h3 class="Widget_Title">Groups</h3>
+                                <p>Shows all groups user is in for this class and who else is their</p>
+                                <button class="Widget_Status" onclick="SorryToast()">Add</button>
+                            </div>
+                        </td>
+                        <td>
+                        </td>
+                    </tr>
+                </tbody>
+            </Table>
+        </div>
+        <div id="toast-message">Sorry Something Went Wrong!</div>
+        <div class="dialog-footer">
+            <button
+            type="button"
+            class="dialog-close"
+            aria-label="Close dialog"
+            data-close-widget
+            >
+            Close
+            </button>
+        </div>
+    </dialog>
+    <script>
+        //// Error Dialog Box
+        const errorDialog = document.querySelector("#error-dialog");
+
+        // Open the Under Construction popup when a button is clicked
+        document.querySelectorAll("[data-open-error]").forEach((button) => {
+            button.addEventListener("click", () => {
+                errorDialog.showModal();
+            });
+        });
+
+            // Close the popup
+        document.querySelectorAll("[data-close-error]").forEach((button) => {
+            button.addEventListener("click", () => {
+                errorDialog.close();
+            });
+        });
+
+        //// Add Widget Dialog Box
+        const chooseWidget = document.querySelector(".choose-widget");
+
+        // Open the choose-widget popup when a button is clicked
+        document.querySelectorAll("[data-choose-widget]").forEach((button) => {
+            button.addEventListener("click", () => {
+                chooseWidget.showModal();
+            });
+        });
+
+            // Close the popup
+        document.querySelectorAll("[data-close-widget]").forEach((button) => {
+            button.addEventListener("click", () => {
+                chooseWidget.close();
+            });
+        });
+
+        //// Hide Customize Home button and Reveal class="Customizable" elements
+        const startCustom = document.querySelector(".Customize_button")
+        const Objects = document.querySelectorAll(".Customizeable")
+        const finishedCustom = document.querySelectorAll(".Done_button")
+        
+        startCustom.addEventListener('click', () => {
+            //Hide Customize home button
+            startCustom.setAttribute('hidden','');
+
+            //Reveal Customizable Elements
+            Objects.forEach((element) => {
+                element.removeAttribute('hidden');
+            })
+        })
+
+        //// Hide class="customizable" and revial Hustome Home button        
+        finishedCustom.forEach((button) => {
+            button.addEventListener('click', () => {
+                //Hide Customizable Elements
+                Objects.forEach((element) => {
+                    element.setAttribute('hidden', '');
+                });
+                startCustom.removeAttribute('hidden');
+            });
+        });
+        
+        function SorryToast() {
+            // Get the snackbar DIV
+            var x = document.getElementById("toast-message");
+
+            // Add the "show" class to DIV
+            x.className = "show";
+
+            // After 3 seconds, remove the show class from DIV
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+    </script>
+    
+</body>
+</html>
+

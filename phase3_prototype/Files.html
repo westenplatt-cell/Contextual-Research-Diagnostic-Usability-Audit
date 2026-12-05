@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Files</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="global-nav" aria-label="Global Navigation">
+        <ul style="list-style-type: none;">
+        <li><a class="nav-button" href="dashboard.html" aria-label="Canvas Page">Canvas</a></li>
+        <li><a class="nav-button" data-open-error>Profile</a></li>
+        <li><a class="nav-button" href="dashboard.html" aria-label="Dashboard Page">Dashboard</a></li>
+        <li><a class="nav-button" data-open-error>Calendar</a></li>
+        <li><a class="nav-button" href="Files.html" aria-label="File Page" aria-current="page">Files </a></li>
+        <li><a class="nav-button" data-open-error>Inbox</a></li>
+        <li><a class="nav-button" data-open-error>History</a></li>
+        </ul>
+    </nav>
+    <header class="topbar">
+        <h1 aria-label="Files">Files</h1>
+    </header>
+
+    <main id="main-content" style="margin-left: 95px">
+        <div class="layout-wrapper">
+            <div class="file_controler">
+                <label for="file_control">
+                     <input id="file_control" aria-expanded="true" type="checkbox" data-target="files_box" checked>
+                    Show Files
+                </label>
+                <label for="media_control">
+                    <input id="media_control" aria-expanded="true" type="checkbox" data-target="media_box" checked>
+                    Show Media
+                </label>
+                <label for="notebook_control">
+                    <input id="notebook_control" aria-expanded="true" type="checkbox" data-target="notebook_box" checked>
+                    Show Notebook
+                </label>
+            </div>
+            <div class="file_content">
+                <!--######### Files Explore Example -->
+                <section class="explore_box" id="files_box">
+                    <h2>
+                        <button class="folder-btn drop-target" data-folder="Root" aria-current="true">File Explorer</button>
+                        <span id="currentPath">/ Root</span>
+                    </h2>
+                    <table class="explore_table">
+                        <thead>
+                        <tr>
+                            <th class="col-check"><input type="checkbox" aria-label="Select all files"> &#x200B;</th>
+                            <th class="col-name Explore_Filter"><input type="radio" id="name_filter" name="filter_option" value="name" checked>
+                                <label for="name_filter">Name</label></th>
+                            <th class="col-created Explore_Filter"><input type="radio" id="created_filter" name="filter_option" value="created">
+                                <label for="created_filter">Created</label></th>
+                            <th class="col-last Explore_Filter"><input type="radio" id="last_filter" name="filter_option" value="last">
+                                <label for="last_filter">Last Modified</label></th>
+                            <th class="col-by Explore_Filter"><input type="radio" id="by_filter" name="filter_option" value="by">
+                                <label for="by_filter">Modified By</label></th>
+                            <th class="col-size Explore_Filter"><input type="radio" id="size_filter" name="filter_option" value="size">
+                                <label for="size_filter">Size</label></th>
+                            <th class="col-status Explore_Filter"><input type="radio" id="status_filter" name="filter_option" value="status">
+                                <label for="status_filter">Status</label></th>
+                            <th class="col-action Explore_Filter"><input type="radio" id="action_filter" name="filter_option" value="action">
+                                <label for="action_filter">Action</label></th>
+                        </tr>
+                        </thead>
+                        <!--# Default Code Body -->
+                        <tbody id="Name">
+                            
+                            <tr class="file-row" data-location="Root">
+                                <td class="col-check"><input type="checkbox" aria-label="Select Class Three Files"></td>
+                                <td><button class="folder-btn drop-target" data-folder="Class_Three_Files">📁 Class Three Files</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <!--Class Three Files--> 
+                            <tr class="file-row" draggable="true" data-filename="Book Requirments.csx" data-location="Class_Three_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select specs.pdf"></td>
+                                <td>📄 Book Requirments.csx</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Nov 20, 2025</td>
+                                <td>English Teacher</td>
+                                <td>5.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="Reading Analisis Template.pdf" data-location="Class_Three_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select specs.pdf"></td>
+                                <td>📄 Reading Analisis Template.pdf</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Nov 20, 2025</td>
+                                <td>English Teacher</td>
+                                <td>5.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="Writing, As a Profession.pdf" data-location="Class_Three_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select specs.pdf"></td>
+                                <td>📄 Writing, As a Profession.pdf</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Nov 20, 2025</td>
+                                <td>English Teacher</td>
+                                <td>5.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+
+
+
+                            <tr class="file-row" data-location="Root">
+                                <td class="col-check"><input type="checkbox" aria-label="Select Class Two Files"></td>
+                                <td><button class="folder-btn drop-target" data-folder="Class_Two_Files">📁 Class Two Files</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <!--Class Two Files-->
+
+                            <tr class="file-row" draggable="true" data-filename="Book Requirments.csx" data-location="Class_Two_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Book Requirments.pdf"></td>
+                                <td>📄Addition WorkPage.pdf</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Nov 21, 2025</td>
+                                <td>Math Teacher</td>
+                                <td>2.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="Division WorkPage.pdf" data-location="Class_Two_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select Division WorkPage.pdf"></td>
+                                <td>📄 Division WorkPage.pdf</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Math Teacher</td>
+                                <td>3.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="Multiplication WorkPage.pdf" data-location="Class_Two_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select Multiplication WorkPage.pdf"></td>
+                                <td>📄 Multiplication WorkPage.pdf</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Math Teacher</td>
+                                <td>5.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="Subtraction WorkPage.pdf" data-location="Class_Two_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select Subtraction WorkPage.pdf"></td>
+                                <td>📄 Subtraction WorkPage.pdf</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Nov 20, 2025</td>
+                                <td>Math Teacher</td>
+                                <td>5.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            
+                            
+                            <tr class="file-row" data-location="Root">
+                                <td class="col-check"><input type="checkbox" aria-label="Select Class One Files"></td>
+                                <td><button class="folder-btn drop-target" data-folder="Class_One_Files">📁 Class One Files</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <!--Class One Files--> 
+                            <tr class="file-row" draggable="true" data-filename="Assignment_1_Instructions.pdf" data-location="Class_One_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select Assignment_1_Instructions.pdf"></td>
+                                <td>📄 Assignment_1_Instructions.pdf</td>
+                                <td>March 1, 2026</td>
+                                <td>March 2, 2026</td>
+                                <td>Teacher</td>
+                                <td>3.5 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+
+
+
+
+                            <tr class="file-row" data-location="Root">
+                                <td class="col-check"><input type="checkbox" aria-label="Select User Files"></td>
+                                <td><button class="folder-btn drop-target" data-folder="User_Files">📁 User Files</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" data-location="User_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select submissions"></td>
+                                <td><button class="folder-btn drop-target" data-folder="Submissions_File">📁 Submissions</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-locked">🔒</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="Fun_Doodle.png" data-location="User_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Fun_Doodle.png"></td>
+                                <td>🖼️ Fun_Doodle.png</td>
+                                <td>July 27, 2026</td>
+                                <td>July 27, 2026</td>
+                                <td>User</td>
+                                <td>3.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="wireframes.fig" data-location="User_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select wireframes.fig"></td>
+                                <td>📄 wireframes.fig</td>
+                                <td>Nov 28, 2026</td>
+                                <td>Nov 29 2026</td>
+                                <td>User</td>
+                                <td>4.2 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="hero-banner.png" data-location="User_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select hero-banner.png"></td>
+                                <td>🖼️ hero-banner.png</td>
+                                <td>Nov 20, 2026</td>
+                                <td>Nov 29, 2026</td>
+                                <td>User</td>
+                                <td>840 KB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" draggable="true" data-filename="Introduction_Video.mp4" data-location="User_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Introduction_Video.mp4"></td>
+                                <td>🖼️ Introduction_Video.mp4</td>
+                                <td>March 2, 2026</td>
+                                <td>October 23, 2026</td>
+                                <td>User</td>
+                                <td>40.2 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" data-filename="specs.pdf" data-location="User_Files" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select specs.pdf"></td>
+                                <td>📄 specs.pdf</td>
+                                <td>Nov 25, 2026</td>
+                                <td>Nov 25 2026</td>
+                                <td>User</td>
+                                <td>1.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+
+                            <!--Submitions File Contents -->
+                            <tr class="file-row" data-location="Submissions_File" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select submissions"></td>
+                                <td><button class="folder-btn drop-target" data-folder="Class_Three_Submitions">📁 Class Three Submissions</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-locked">🔒</button></td>
+                            </tr>
+                            <!--Class Three Contents-->
+                            <tr class="file-row" data-filename="assignment1,The_Hunger_Games,U.pdf" data-location="Class_Three_Submitions" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select assignment1,The_Hunger_Games,U.pdf"></td>
+                                <td>📄 assignment1,The_Hunger_Games,U.pdf</td>
+                                <td>Nov 22, 2026</td>
+                                <td>Nov 22 2026</td>
+                                <td>User</td>
+                                <td>23.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+
+
+
+
+                            <tr class="file-row" data-location="Submissions_File" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select submissions"></td>
+                                <td><button class="folder-btn drop-target" data-folder="Class_Two_Submitions">📁 Class Two Submissions</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-locked">🔒</button></td>
+                            </tr>
+                            <!--Class Two Submitions-->
+                            <tr class="file-row" data-filename="Book Requirments.csx" data-location="Class_Two_Submitions" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Book Requirments.pdf"></td>
+                                <td>📄Addition WorkSheet.pdf</td>
+                                <td>Oct 31, 2026</td>
+                                <td>Oct 31, 2026</td>
+                                <td>User</td>
+                                <td>2.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" data-filename="Division WorkPage.pdf" data-location="Class_Two_Submitions" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select Division WorkPage.pdf"></td>
+                                <td>📄 Division WorkSheet.pdf</td>
+                                <td>Nov 23, 2026</td>
+                                <td>Nov 23, 2026</td>
+                                <td>User</td>
+                                <td>3.8 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" data-filename="Introduction_Video.mp4" data-location="Class_Two_Submitions" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Introduction_Video.mp4"></td>
+                                <td>🖼️ Introduction_Video.mp4</td>
+                                <td>Oct 31, 2026</td>
+                                <td>Oct 31, 2026</td>
+                                <td>User</td>
+                                <td>40.2 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" data-filename="Multiplication WorkPage.pdf" data-location="Class_Two_Submitions" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select Multiplication WorkPage.pdf"></td>
+                                <td>📄 Multiplication WorkSheet.pdf</td>
+                                <td>Nov 14, 2026</td>
+                                <td>Nov 14, 2026</td>
+                                <td>User</td>
+                                <td>5.7 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                            <tr class="file-row" data-filename="Subtraction WorkPage.pdf" data-location="Class_Two_Submitions" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select Subtraction WorkPage.pdf"></td>
+                                <td>📄 Subtraction WorkSheet.pdf</td>
+                                <td>Nov 8, 2026</td>
+                                <td>Nov 8, 2026</td>
+                                <td>User</td>
+                                <td>6.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+
+
+                            <tr class="file-row" data-location="Submissions_File" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select submissions"></td>
+                                <td><button class="folder-btn drop-target" data-folder="Class_One_Submitions">📁 Class One Submissions</button></td>
+                                <td>April 20, 2022</td>
+                                <td>Nov 29, 2026</td>
+                                <td></td>
+                                <td>--</td>
+                                <td></td>
+                                <td><button class="action-locked">🔒</button></td>
+                            </tr>
+                            <!--Class Three Submitions Contents-->
+                            <tr class="file-row" data-filename="a1HelowWorldUser.pdf" data-location="Class_One_Submitions" hidden>
+                                <td class="col-check"><input type="checkbox" aria-label="Select a1HelowWorldUser.pdf"></td>
+                                <td>📄 a1HelowWorldUser.pdf</td>
+                                <td>Nov 1, 2026</td>
+                                <td>Nov 1, 2026</td>
+                                <td>User</td>
+                                <td>23.1 MB</td>
+                                <td></td>
+                                <td><button class="action-download" onclick="DownloadToast(this)"><i class="fa fa-download"></i> Download</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </section>
+                
+
+                <!--######### Media Manager Example -->
+                <section class="media_box" id="media_box">
+                    <h2>Media Manager</h2>
+                    <div class="media_search">
+                        <input type="text" id="searchInput" placeholder="Search..." class="media_search" aria-label="Media Search">
+                        <button>Search</button>
+                    </div>
+                    <div class="filters_actions">
+                        <div class="filter_left">
+                            <button class="filters">Filters ></button>
+                            <p>Sorted By: Creation Date - Descending V</p>
+                        </div>
+                        <div class="filter_right">
+                            <form class="view_styles">
+                                <input type="radio" id="collaped_view" name="contact" value="collaped" class="View_Modes" checked>
+                                <label for="collaped_view">Collapesd View</label>
+                                <input type="radio" id="detailed_view" name="contact" value="detailed" class="View_Modes">
+                                <label for="detailed_view">Detialed View</label>
+                                <input type="radio" id="table_view" name="contact" value="table" class="View_Modes">
+                                <label for="table_view">Table View</label>
+                            </form>
+                            <button>Add New V</button>
+                            <button>ACTIONS V</button>
+                        </div>
+                    </div>
+                   
+                    <table class="media_table">
+                        <tbody>
+                            <tr>
+                                <td scope="col">
+                                    <input id="select_all_media" type="checkbox" aria-label="Select All">
+                                </td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                            <tr class="media_row">
+                                <td style="width:2%"><input id="media_select" type="checkbox" aria-label="Select"></td>
+                                <td>
+                                    <img src="Video-default.png" alt="Media Preview">
+                                </td>
+                                <td>
+                                    <h3>Introduction video</h3>
+                                    <div class="media_tags_list">
+                                        <p class="media_tag">#share</p>
+                                        <p class="media_tag">#friends</p>
+                                        <p class="media_tag">#introduction</p>
+                                        <p class="media_tag">#class</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                </section >
+
+                <!--######### Note Book Example -->
+                <section class="explore_box" id="notebook_box">
+                    <h2>Notebook Notes</h2>
+                    <article class="class-one-notebook" aria-label="Class One Notebook">
+                        <div>
+                            <h3 class="notebook_class_header"><a href="modules.html" >Class One Notes</a></h3>
+                            <div class="notebook_note">
+                                <div class="note_header">
+                                    <h3 class="tag_important">Important</h3>
+                                    <p>Edit</p>
+                                </div>
+                                
+                                <div>
+                                    <a>
+                                        <p>"Assignment 1 Details</p>
+                                        <p>Please submit a video with details about yourself.</p>
+                                        <p>The video must have your name, a intrest, your course path, and one intresting fact"</p>
+                                    </a>
+                                    <p class="user_note"> Note for my self, I need to update my introduction video in media</p>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                </section>
+            </div>
+            
+            
+        </div>
+    </main>
+
+    
+    
+
+    <dialog id="error-dialog" class="error-dialog" aria-label="Page Under Construction">
+
+        <div class="dialog-header">
+            <h2>Page Under Construction</h2>
+        </div>
+
+        <div class="dialog-content" aria-live="polite">
+            <p>
+            Sorry, that page is under construction
+            in this prototype.
+            </p>
+        </div>
+
+        <div class="dialog-footer">
+            <button
+            type="button"
+            class="dialog-close"
+            aria-label="Close dialog"
+            data-close-error
+            >
+            Close
+            </button>
+        </div>
+
+    </dialog>
+    <div id="toast-message" aria-atomic="true">This should not show up!</div>
+
+    <!--File Explorere scripts-->
+    <script>
+        //<!--Drag and Drop -->
+        let activeFolder = "Root";
+        const fileRows = document.querySelectorAll(".file-row");
+        const folderButtons = document.querySelectorAll(".folder-btn");
+        const pathDisplay = document.getElementById("currentPath");
+
+        // Show only rows matching the currently open folder
+        function renderFolderView(folderName) {
+            activeFolder = folderName;
+            pathDisplay.textContent = `/ ${folderName}`;
+
+            fileRows.forEach(row => {
+            if (row.dataset.location === folderName) {
+                row.removeAttribute("hidden");
+            } else {
+                row.setAttribute("hidden", "");
+            }
+            });
+        }
+
+        // 1. Setup Draggable File Rows
+        fileRows.forEach(row => {
+            row.addEventListener("dragstart", (e) => {
+            row.classList.add("dragging");
+            e.dataTransfer.setData("text/plain", row.dataset.filename);
+            e.dataTransfer.effectAllowed = "move";
+            });
+
+            row.addEventListener("dragend", () => {
+            row.classList.remove("dragging");
+            });
+        });
+
+        // 2. Setup Folder Buttons
+        folderButtons.forEach(btn => {
+            // Switch folder on click
+            btn.addEventListener("click", () => {
+            folderButtons.forEach(b => b.removeAttribute("aria-current"));
+            btn.setAttribute("aria-current", "true");
+            renderFolderView(btn.dataset.folder);
+            });
+
+            // Drag-over visual cue
+            btn.addEventListener("dragover", (e) => {
+            e.preventDefault();
+            btn.classList.add("drag-over");
+            });
+
+            btn.addEventListener("dragleave", () => {
+            btn.classList.remove("drag-over");
+            });
+
+            // Drop file into folder
+            btn.addEventListener("drop", (e) => {
+            e.preventDefault();
+            btn.classList.remove("drag-over");
+
+            const fileName = e.dataTransfer.getData("text/plain");
+            const targetFolder = btn.dataset.folder;
+
+            if (targetFolder && targetFolder !== activeFolder) {
+                // Find the matching row element by its data-filename attribute
+                const draggedRow = document.querySelector(`.file-row[data-filename="${fileName}"]`);
+
+                if (draggedRow) {
+                // Update the target destination stored on the row
+                draggedRow.dataset.location = targetFolder;
+                // Hide it from the current folder view
+                draggedRow.setAttribute("hidden", "");
+                }
+            }
+            });
+        });
+
+    </script>
+    <script> // Hide the sections
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll(
+                'input[type="checkbox"][data-target]'
+            );
+
+            checkboxes.forEach(checkbox => {
+                const targetId = checkbox.dataset.target;
+                const targetBox = document.getElementById(targetId);
+
+                if (targetBox) {
+                    targetBox.hidden = !checkbox.checked;
+
+                    // Update visibility when clicked
+                    checkbox.addEventListener('change', () => {
+                        targetBox.hidden = !checkbox.checked;
+                    });
+                }                
+            });
+        });
+    </script>
+    <script> //<!--error dialog script-->
+        const errorDialog = document.querySelector("#error-dialog");
+
+            // Open the popup when a button is clicked
+            document.querySelectorAll("[data-open-error]").forEach((button) => {
+            button.addEventListener("click", () => {
+                errorDialog.showModal();
+            });
+        });
+
+        // Close the popup
+        document.querySelectorAll("[data-close-error]").forEach((button) => {
+            button.addEventListener("click", () => {
+                errorDialog.close();
+            });
+        });
+        
+        // Small message saying you successfully downloaded file
+        function DownloadToast(button) {
+            // get file name from the row
+            const row = button.closest('tr')
+            const downloadName = row.cells[1].textContent.trim()
+            // Get the snackbar DIV
+            var x = document.getElementById("toast-message");
+            x.textContent = downloadName + " has finished downloading.";
+            // Add the "show" class to DIV
+            x.className = "show";
+
+            // After 3 seconds, remove the show class from DIV
+            setTimeout(function(){ x.className = x.className.replace("show", ""); }, 3000);
+        }
+    </script>
+</body>
+</html>
+
